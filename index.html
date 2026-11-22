@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Finder | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <!-- Background Holographic Globe & Circuit Traces -->
+    <div class="bg-effects" aria-hidden="true">
+        <svg viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
+            <!-- Wireframe Globe Glow -->
+            <circle cx="980" cy="440" r="390" stroke="rgba(30, 227, 255, 0.22)" stroke-width="1.5"/>
+            <ellipse cx="980" cy="440" rx="260" ry="390" stroke="rgba(30, 227, 255, 0.14)" stroke-width="1.2"/>
+            <ellipse cx="980" cy="440" rx="130" ry="390" stroke="rgba(30, 227, 255, 0.12)" stroke-width="1.2"/>
+            <ellipse cx="980" cy="440" rx="390" ry="130" stroke="rgba(30, 227, 255, 0.14)" stroke-width="1.2"/>
+            <ellipse cx="980" cy="440" rx="390" ry="260" stroke="rgba(30, 227, 255, 0.12)" stroke-width="1.2"/>
+            <!-- Top Circuit Lines -->
+            <path d="M410 0 L470 58 L660 58 L715 110" stroke="rgba(30, 227, 255, 0.32)" stroke-width="1.5"/>
+            <circle cx="660" cy="58" r="4" fill="#1ee3ff"/>
+            <path d="M1220 0 L1275 55 L1440 55" stroke="rgba(30, 227, 255, 0.28)" stroke-width="1.5"/>
+            <!-- Bottom Circuit Lines -->
+            <path d="M0 845 L180 845 L240 795 L420 795" stroke="rgba(30, 227, 255, 0.28)" stroke-width="1.5"/>
+            <path d="M720 840 L840 840 L895 890 L1440 890" stroke="rgba(30, 227, 255, 0.25)" stroke-width="1.5"/>
+            <circle cx="420" cy="795" r="3.5" fill="#1ee3ff"/>
+        </svg>
+    </div>
+
+    <div class="page-shell">
+        <!-- Top Left Logo -->
+        <a href="login.html" class="top-brand">
+            <img src="image/logo1.png" alt="Deepfake Finder Logo" class="brand-emblem">
+            <div class="brand-wordmark">
+                <span class="top-word">DEEPFAKE</span>
+                <span class="bottom-word">FINDER</span>
+            </div>
+        </a>
+
+        <main class="login-layout">
+            <!-- LEFT SIDE -->
+            <section class="left-showcase">
+                <h1 class="welcome-title">Welcome <span>Back!</span></h1>
+                <p class="welcome-sub">
+                    Login to continue detecting the truth<br>
+                    in a world of <strong>deepfakes</strong>.
+                </p>
+                <div class="cyan-divider-glow"></div>
+
+                <div class="holo-row">
+                    <!-- 3 Exact Media Options from Image -->
+                    <div class="media-stack">
+                        <button type="button" class="media-tile active" id="mode-video" onclick="selectScanMode('video')">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                            </svg>
+                            <span>Video</span>
+                        </button>
+
+                        <button type="button" class="media-tile" id="mode-image" onclick="selectScanMode('image')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span>Image</span>
+                        </button>
+
+                        <button type="button" class="media-tile" id="mode-audio" onclick="selectScanMode('audio')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                                <line x1="4" y1="10" x2="4" y2="14"></line>
+                                <line x1="8" y1="7" x2="8" y2="17"></line>
+                                <line x1="12" y1="4" x2="12" y2="20"></line>
+                                <line x1="16" y1="7" x2="16" y2="17"></line>
+                                <line x1="20" y1="10" x2="20" y2="14"></line>
+                            </svg>
+                            <span>Audio</span>
+                        </button>
+                    </div>
+
+                    <!-- Holographic Face Scan + Magnifying Glass + Shield -->
+                    <div class="hologram-stage">
+                        <svg class="hologram-svg" viewBox="0 0 420 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Glowing Pedestal Rings -->
+                            <ellipse cx="170" cy="304" rx="145" ry="26" stroke="#0ea5e9" stroke-width="2" opacity="0.55"/>
+                            <ellipse cx="170" cy="304" rx="108" ry="18" stroke="#1ee3ff" stroke-width="3" opacity="0.8"/>
+                            <ellipse cx="170" cy="304" rx="64" ry="11" fill="rgba(30,227,255,0.28)" stroke="#7ef2ff" stroke-width="2"/>
+
+                            <!-- Cyan Scanner Corner Brackets -->
+                            <path d="M58 62 L58 34 L86 34" stroke="#1ee3ff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M260 34 L288 34 L288 62" stroke="#1ee3ff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M58 214 L58 242 L86 242" stroke="#1ee3ff" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M260 242 L288 242 L288 214" stroke="#1ee3ff" stroke-width="4" stroke-linecap="round"/>
+
+                            <!-- Digital Pixel Blocks Left Side -->
+                            <rect x="86" y="74" width="12" height="12" fill="#1ee3ff" opacity="0.85"/>
+                            <rect x="72" y="92" width="10" height="10" fill="#38bdf8" opacity="0.7"/>
+                            <rect x="88" y="106" width="12" height="12" fill="#0ea5e9" opacity="0.85"/>
+                            <rect x="76" y="128" width="11" height="11" fill="#1ee3ff" opacity="0.65"/>
+
+                            <!-- Futuristic Wireframe Face Outline -->
+                            <ellipse cx="173" cy="138" rx="66" ry="86" fill="url(#faceGlow)" stroke="#38bdf8" stroke-width="2"/>
+                            <!-- Center Scan Line -->
+                            <line x1="173" y1="52" x2="173" y2="224" stroke="#7ef2ff" stroke-width="1.8" stroke-dasharray="4 3"/>
+                            <!-- Eyes, Nose, Mouth Mesh -->
+                            <ellipse cx="148" cy="126" rx="11" ry="6" stroke="#7ef2ff" stroke-width="2"/>
+                            <circle cx="148" cy="126" r="3" fill="#7ef2ff"/>
+                            <ellipse cx="198" cy="126" rx="11" ry="6" stroke="#7ef2ff" stroke-width="2"/>
+                            <circle cx="198" cy="126" r="3" fill="#7ef2ff"/>
+                            <path d="M173 122 L168 154 L178 154" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+                            <path d="M153 176 Q173 186 193 176" stroke="#7ef2ff" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Right Side AI Mesh Nodes -->
+                            <path d="M173 72 L212 92 L228 134 L212 180 L173 204 M173 102 L220 112 L198 158 L173 172" stroke="#38bdf8" stroke-width="1" opacity="0.75"/>
+                            <circle cx="212" cy="92" r="2.5" fill="#7ef2ff"/>
+                            <circle cx="228" cy="134" r="2.5" fill="#7ef2ff"/>
+                            <circle cx="212" cy="180" r="2.5" fill="#7ef2ff"/>
+
+                            <!-- Magnifying Glass Over Right Half -->
+                            <circle cx="235" cy="144" r="56" fill="rgba(14, 165, 233, 0.14)" stroke="#bae6fd" stroke-width="6"/>
+                            <circle cx="235" cy="144" r="50" stroke="#1ee3ff" stroke-width="2"/>
+                            <line x1="276" y1="185" x2="314" y2="224" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+                            <line x1="278" y1="187" x2="312" y2="222" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+
+                            <!-- Glowing Verification Shield -->
+                            <path d="M335 170 L382 188 V226 C382 254 360 272 335 282 C310 272 288 254 288 226 V188 L335 170 Z" fill="rgba(14, 116, 230, 0.45)" stroke="#38bdf8" stroke-width="3.5"/>
+                            <polyline points="318 226 330 238 354 212" stroke="#7ef2ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <defs>
+                                <radialGradient id="faceGlow">
+                                    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+                                    <stop offset="100%" stop-color="#020917" stop-opacity="0.1"/>
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT SIDE: EXACT LOGIN CARD -->
+            <section class="right-card-wrap">
+                <div class="login-card">
+                    <div class="card-brand">
+                        <img src="image/logo1.png" alt="Deepfake Finder Logo" class="brand-emblem">
+                        <div class="brand-wordmark">
+                            <span class="top-word">DEEPFAKE</span>
+                            <span class="bottom-word">FINDER</span>
+                        </div>
+                    </div>
+
+                    <h2 class="card-title">Login</h2>
+                    <p class="card-subtitle">Enter your credentials to access your account</p>
+
+                    <form onsubmit="handleLogin(event)">
+                        <!-- Email Input -->
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="input-sep"></span>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+
+                        <!-- Password Input -->
+                        <div class="input-group">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <span class="input-sep"></span>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                            <button type="button" class="eye-btn" id="toggle-pass-btn" onclick="togglePassword()" aria-label="Show or hide password">
+                                <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Remember Me & Forgot Password -->
+                        <div class="options-row">
+                            <label class="remember-label">
+                                <input type="checkbox" id="remember-me">
+                                <span>Remember Me</span>
+                            </label>
+                            <button type="button" class="forgot-link" onclick="openForgotModal()">Forgot Password?</button>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit" id="login-btn" class="login-submit-btn">
+                            <span>Login</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- OR Divider -->
+                    <div class="or-divider">OR</div>
+
+                    <!-- Continue with Google -->
+                    <button type="button" class="google-btn" onclick="openGoogleModal()">
+                        <svg width="20" height="20" viewBox="0 0 24 24">
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.16-1.99 3.71-4.93 3.71-8.7z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09L2.18 7.07C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.71-2.88c-.98.66-2.23 1.06-3.57 1.06-2.86 0-5.29-1.93-6.16-4.53L2.18 16.93C3.99 20.53 7.7 23 12 23z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
+
+                    <!-- Sign Up Link -->
+                    <p class="signup-footer">
+                        Don't have an account? <a href="signup.html">Sign Up</a>
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Forgot Password & Google Sign-In -->
+    <div class="cyber-modal-overlay" id="cyber-modal-overlay" onclick="closeCyberModal()">
+        <div class="cyber-modal" id="cyber-modal-body" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        /* Auto-fill remembered email if user checked Remember Me earlier */
+        window.addEventListener("DOMContentLoaded", function() {
+            const remembered = localStorage.getItem("deepfakeRememberEmail");
+            if (remembered) {
+                document.getElementById("login-email").value = remembered;
+                document.getElementById("remember-me").checked = true;
+            }
+        });
+
+        /* Interactive Video / Image / Audio Mode Selection */
+        function selectScanMode(mode) {
+            document.querySelectorAll(".media-tile").forEach(btn => btn.classList.remove("active"));
+            document.getElementById("mode-" + mode).classList.add("active");
+            localStorage.setItem("deepfakeScanMode", mode);
+        }
+
+        /* Show / Hide Password Toggle */
+        function togglePassword() {
+            const passInput = document.getElementById("login-password");
+            const eyeIcon = document.getElementById("eye-icon");
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+            } else {
+                passInput.type = "password";
+                eyeIcon.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+            }
+        }
+
+        /* Login Submission */
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            const remember = document.getElementById("remember-me").checked;
+            const btn = document.getElementById("login-btn");
+
+            btn.disabled = true;
+            btn.innerHTML = "<span>Verifying...</span>";
+
+            if (remember) {
+                localStorage.setItem("deepfakeRememberEmail", email);
+            } else {
+                localStorage.removeItem("deepfakeRememberEmail");
+            }
+
+            if (!localStorage.getItem("deepfakeUserName")) {
+                const displayName = email.split("@")[0];
+                localStorage.setItem("deepfakeUserName", displayName.charAt(0).toUpperCase() + displayName.slice(1));
+            }
+            localStorage.setItem("deepfakeUserEmail", email);
+
+            setTimeout(function() {
+                alert("Login successful! Welcome back to Deepfake Finder.");
+                window.location.href = "home.html";
+            }, 600);
+        }
+
+        /* Forgot Password Modal */
+        function openForgotModal() {
+            const currentEmail = document.getElementById("login-email").value.trim();
+            document.getElementById("cyber-modal-body").innerHTML = `
+                <button class="modal-close-x" onclick="closeCyberModal()">×</button>
+                <h3>Reset Password</h3>
+                <p>Enter your registered email address and we will send you a password reset link.</p>
+                <form onsubmit="submitReset(event)">
+                    <div class="input-group" style="margin-bottom:16px;">
+                        <input type="email" id="reset-email" placeholder="Email Address" value="${currentEmail}" required>
+                    </div>
+                    <button type="submit" class="login-submit-btn">Send Reset Link</button>
+                </form>
+            `;
+            document.getElementById("cyber-modal-overlay").classList.add("open");
+        }
+
+        function submitReset(event) {
+            event.preventDefault();
+            const email = document.getElementById("reset-email").value.trim();
+            alert("Password reset instructions sent to " + email);
+            closeCyberModal();
+        }
+
+        /* Continue with Google Modal */
+        function openGoogleModal() {
+            document.getElementById("cyber-modal-body").innerHTML = `
+                <button class="modal-close-x" onclick="closeCyberModal()">×</button>
+                <h3>Continue with Google</h3>
+                <p>Enter your Google email to sign in instantly to Deepfake Finder.</p>
+                <form onsubmit="submitGoogleSignIn(event)">
+                    <div class="input-group" style="margin-bottom:16px;">
+                        <input type="email" id="google-email" placeholder="yourname@gmail.com" required>
+                    </div>
+                    <button type="submit" class="login-submit-btn">Continue</button>
+                </form>
+            `;
+            document.getElementById("cyber-modal-overlay").classList.add("open");
+        }
+
+        function submitGoogleSignIn(event) {
+            event.preventDefault();
+            const gEmail = document.getElementById("google-email").value.trim();
+            const gName = gEmail.split("@")[0];
+            localStorage.setItem("deepfakeUserName", gName.charAt(0).toUpperCase() + gName.slice(1));
+            localStorage.setItem("deepfakeUserEmail", gEmail);
+            closeCyberModal();
+            alert("Signed in with Google as " + gEmail);
+            window.location.href = "home.html";
+        }
+
+        function closeCyberModal() {
+            document.getElementById("cyber-modal-overlay").classList.remove("open");
+        }
+    </script>
+
+</body>
+</html>
