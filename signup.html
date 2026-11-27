@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deepfake Finder | Sign Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="login.css">
     <style>
         .status-msg {
@@ -17,6 +20,39 @@
         .status-info { color: #7ef2ff; }
         .status-success { color: #4ade80; }
         .status-error { color: #f87171; }
+
+        .df-credit-footer {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px 22px;
+            text-align: center;
+            background: rgba(4, 18, 42, 0.86);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(30, 227, 255, 0.36);
+            box-shadow: 0 -8px 28px rgba(14, 165, 233, 0.16);
+            color: #e2e8f0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .df-credit-footer .df-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: #fde047;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.38);
+        }
+
+        .df-credit-footer .df-credit-college {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.65px;
+            color: #1ee3ff;
+            text-shadow: 0 0 10px rgba(30, 227, 255, 0.32);
+        }
     </style>
 
     <!-- EmailJS SDK v4 -->
@@ -179,6 +215,10 @@
                 </div>
             </section>
         </main>
+
+        <footer class="df-credit-footer">
+            This website is designed and developed by <span class="df-credit-name">JASWANTH</span> from <span class="df-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
+        </footer>
     </div>
 
     <div class="cyber-modal-overlay" id="cyber-modal-overlay" onclick="closeCyberModal()">

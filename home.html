@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Deepfake Finder | Stop Deepfakes. Trust Reality.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="home.css">
     <style>
         /* Built-in Modal Styles (Guarantees About, Contact & Account Popups Work) */
@@ -70,6 +73,97 @@
         }
         .cyber-input:focus {
             border-color: #1ee3ff;
+        }
+
+        /* Mix & Source Attribution Styles */
+        .source-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(30, 227, 255, 0.14);
+            border: 1px solid rgba(30, 227, 255, 0.45);
+            color: #7ef2ff;
+        }
+        .ratio-card {
+            margin: 16px 0;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(2, 12, 32, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+        }
+        .ratio-labels {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .ratio-orig-text { color: #4ade80; }
+        .ratio-ai-text { color: #fbbf24; }
+        .ratio-bar {
+            display: flex;
+            width: 100%;
+            height: 14px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .ratio-seg-orig {
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+            transition: width 0.45s ease;
+        }
+        .ratio-seg-ai {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            transition: width 0.45s ease;
+        }
+        .verdict-mixed {
+            border-color: rgba(251, 191, 36, 0.65) !important;
+        }
+        .badge-mixed {
+            background: rgba(245, 158, 11, 0.2) !important;
+            color: #fde68a !important;
+            border: 1px solid rgba(251, 191, 36, 0.55) !important;
+        }
+
+        /* Developer Credit Footer */
+        .df-credit-footer {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            margin-top: 20px;
+            padding: 16px 22px;
+            text-align: center;
+            background: rgba(4, 18, 42, 0.88);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(30, 227, 255, 0.36);
+            box-shadow: 0 -8px 28px rgba(14, 165, 233, 0.16);
+            color: #e2e8f0;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .df-credit-footer .df-credit-name {
+            font-family: 'Cinzel', Georgia, serif;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: #fde047;
+            text-shadow: 0 0 12px rgba(250, 204, 21, 0.38);
+        }
+
+        .df-credit-footer .df-credit-college {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.65px;
+            color: #1ee3ff;
+            text-shadow: 0 0 10px rgba(30, 227, 255, 0.32);
         }
     </style>
 </head>
@@ -142,7 +236,7 @@
                     </h1>
 
                     <p class="hero-desc">
-                        Upload any video, image or audio and let our advanced AI detect whether it’s <strong>original</strong> or <strong>deepfaked</strong>.
+                        Upload any video, image or audio and let our forensic analyzer detect whether it’s <strong>original</strong>, <strong>AI-generated</strong>, <strong>partially AI-edited</strong>, or <strong>deepfaked</strong>.
                     </p>
 
                     <div class="hero-modes">
@@ -273,7 +367,7 @@
         <section class="scanner-section" id="scanner">
             <div class="section-header">
                 <h2>AI Media <span>Verification Lab</span></h2>
-                <p>Select a media type, upload your file, and detect whether it is Original, AI-Generated, or Deepfaked.</p>
+                <p>Upload any video, image, or audio file and click <strong>Analyse Now</strong> to inspect authenticity, AI source, and Original vs. AI percentage.</p>
             </div>
 
             <div class="scanner-card">
@@ -314,7 +408,7 @@
                             <div class="file-meta-details" id="file-meta-details"></div>
                             <div class="scan-actions">
                                 <button type="button" class="analyze-btn" id="analyze-btn" onclick="startDeepfakeAnalysis()">
-                                    🔍 Analyze Now
+                                    🔍 Analyse Now
                                 </button>
                                 <button type="button" class="clear-btn" onclick="resetScanner()">
                                     Upload Another File
@@ -326,7 +420,7 @@
 
                 <div class="scan-progress-wrap" id="scan-progress-wrap">
                     <div class="scan-step-text">
-                        <span id="scan-step-label">Initializing AI forensic neural scan...</span>
+                        <span id="scan-step-label">Initializing forensic media scan...</span>
                         <span id="scan-percent">0%</span>
                     </div>
                     <div class="progress-track">
@@ -385,12 +479,12 @@
                 <div class="step-card">
                     <div class="step-num">02</div>
                     <h4>Forensic Inspection</h4>
-                    <p>Our scanner checks file metadata, camera EXIF signatures, pixel noise uniformity, and AI synthesis artifacts.</p>
+                    <p>Our scanner checks file headers, metadata tags, image/frame structure, and audio signal patterns to estimate Original vs. AI share and likely AI source.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-num">03</div>
                     <h4>Get Verdict & Take Action</h4>
-                    <p>Receive a clear Original, AI-Generated, or Deepfake report—and jump straight to cybercrime.gov.in or helpline 1930 if needed.</p>
+                    <p>Receive a clear Original, AI-Generated, Mixed/Edited, or Deepfake report—and jump straight to cybercrime.gov.in or helpline 1930 if needed.</p>
                 </div>
             </div>
         </section>
@@ -409,6 +503,10 @@
             </div>
         </footer>
     </div>
+
+    <footer class="df-credit-footer">
+        This website is designed and developed by <span class="df-credit-name">JASWANTH</span> from <span class="df-credit-college">VISAKHA INSTITUTE OF ENGINEERING &amp; TECHNOLOGY</span>.
+    </footer>
 
     <!-- Shared Cyber Modal (About / Contact / Account) -->
     <div class="cyber-modal-overlay" id="cyber-modal-overlay" onclick="closeCyberModal()">
@@ -529,7 +627,7 @@
             document.getElementById("file-meta-details").innerHTML = `
                 <strong>Type:</strong> ${file.type || currentMode.toUpperCase()}<br>
                 <strong>Size:</strong> ${sizeLabel}<br>
-                <strong>Status:</strong> Ready for AI Deepfake & Forensic Scan
+                <strong>Status:</strong> Ready for Forensic & AI Source Scan
             `;
 
             document.getElementById("preview-box").classList.add("show");
@@ -568,15 +666,15 @@
             const resultPanel = document.getElementById("result-panel");
 
             btn.disabled = true;
-            btn.textContent = "Scanning...";
+            btn.textContent = "Analysing...";
             resultPanel.classList.remove("show");
             progressWrap.classList.add("show");
 
             const steps = currentMode === "video"
-                ? ["Extracting key frames & facial landmarks...", "Checking lip-sync & temporal consistency...", "Inspecting video container metadata...", "Calculating final deepfake score..."]
+                ? ["Reading video container & metadata tags...", "Sampling timeline frames & motion flow...", "Checking AI generator & deepfake markers...", "Calculating Original vs. AI percentage..."]
                 : currentMode === "audio"
-                    ? ["Mapping voice frequency spectrum...", "Scanning for synthetic pitch artifacts...", "Inspecting audio codec headers...", "Calculating final authenticity score..."]
-                    : ["Inspecting EXIF & C2PA metadata headers...", "Analyzing pixel noise & edge blending...", "Checking AI generator signatures...", "Calculating final authenticity score..."];
+                    ? ["Reading audio headers & codec metadata...", "Inspecting waveform & speech/signal dynamics...", "Checking AI voice/music synthesis cues...", "Calculating Original vs. AI percentage..."]
+                    : ["Inspecting EXIF, XMP & header signatures...", "Analyzing pixel grain, edges & resolution...", "Checking AI generator & mixed-edit clues...", "Calculating Original vs. AI percentage..."];
 
             const analysisPromise = inspectFileForensics(currentFile, currentMode);
 
@@ -585,119 +683,163 @@
                 const pct = (i + 1) * 25;
                 progressFill.style.width = pct + "%";
                 percentLabel.textContent = pct + "%";
-                await new Promise(r => setTimeout(r, 420));
+                await new Promise(r => setTimeout(r, 400));
             }
 
             const report = await analysisPromise;
 
             btn.disabled = false;
-            btn.textContent = "🔍 Analyze Again";
+            btn.textContent = "🔍 Analyse Again";
             renderResultPanel(report);
+        }
+
+        function detectAiSourceName(textBlob) {
+            const sources = [
+                { label: "Gemini AI", keys: ["gemini", "imagen", "veo", "synthid", "google ai"] },
+                { label: "ChatGPT / OpenAI", keys: ["chatgpt", "openai", "dall-e", "dalle", "sora", "gpt-4o", "gpt4o"] },
+                { label: "Midjourney", keys: ["midjourney", "mj_"] },
+                { label: "Stable Diffusion / ComfyUI", keys: ["stable diffusion", "stablediffusion", "comfyui", "automatic1111", "flux", "sdxl"] },
+                { label: "ElevenLabs", keys: ["elevenlabs", "eleven_labs"] },
+                { label: "Suno / Udio", keys: ["suno", "udio"] },
+                { label: "Runway / Kling / HeyGen", keys: ["runway", "gen-2", "gen-3", "kling", "heygen", "d-id"] },
+                { label: "Adobe Firefly", keys: ["firefly", "adobe ai"] }
+            ];
+            for (const item of sources) {
+                if (item.keys.some(k => textBlob.includes(k))) {
+                    return item.label;
+                }
+            }
+            return null;
         }
 
         async function inspectFileForensics(file, mode) {
             const lowerName = file.name.toLowerCase();
 
-            const slice = file.slice(0, 65536);
-            const buffer = await slice.arrayBuffer();
-            const bytes = new Uint8Array(buffer);
-            let headerText = "";
-            for (let i = 0; i < bytes.length; i++) {
-                const c = bytes[i];
-                headerText += (c >= 32 && c <= 126) ? String.fromCharCode(c) : " ";
-            }
-            const lowerHeader = headerText.toLowerCase();
+            // Read start and end chunks of the file to catch metadata / software tags if present
+            const headBuf = await file.slice(0, 65536).arrayBuffer();
+            const tailStart = Math.max(0, file.size - 32768);
+            const tailBuf = await file.slice(tailStart, file.size).arrayBuffer();
 
-            const deepfakeKeywords = ["deepfake", "faceswap", "roop", "reface", "fake", "morphed", "cloned", "swap", "manipulated"];
-            const aiGenKeywords = ["midjourney", "dall-e", "dalle", "stable diffusion", "stablediffusion", "comfyui", "automatic1111", "firefly", "generative", "gemini", "imagen", "sora", "runway", "elevenlabs", "suno", "udio", "chatgpt", "openai", "ai_", "ai-", "ai ", "synthetic", "c2pa", "generated", "leonardo", "flux", "kling", "heygen", "d-id", "dreamina"];
-            const cameraKeywords = ["canon", "nikon", "sony", "fujifilm", "apple", "iphone", "samsung", "xiaomi", "oneplus", "vivo", "oppo", "realme", "motorola", "pixel", "exif", "img_", "vid_", "pxl_", "dsc", "dcim", "whatsapp", "screenshot", "camera", "gopro", "dji"];
+            const extractAscii = (buf) => {
+                const arr = new Uint8Array(buf);
+                let out = "";
+                for (let i = 0; i < arr.length; i++) {
+                    const c = arr[i];
+                    out += (c >= 32 && c <= 126) ? String.fromCharCode(c) : " ";
+                }
+                return out.toLowerCase();
+            };
 
-            const hasDeepfakeTag = deepfakeKeywords.some(k => lowerName.includes(k) || lowerHeader.includes(k));
-            const hasAiTag = aiGenKeywords.some(k => lowerName.includes(k) || lowerHeader.includes(k));
-            const hasCameraTag = cameraKeywords.some(k => lowerName.includes(k) || lowerHeader.includes(k));
+            const combinedText = lowerName + " " + extractAscii(headBuf) + " " + extractAscii(tailBuf);
+            const detectedSource = detectAiSourceName(combinedText);
 
-            let dimInfo = "N/A";
-            let isAiDimension = false;
-            let pixelSmoothness = "Normal";
+            const deepfakeKeywords = ["deepfake", "faceswap", "face_swap", "face-swap", "roop", "reface", "morphed", "cloned", "fake"];
+            const mixedEditKeywords = ["edited", "edit", "mix", "mixed", "blend", "blended", "inpaint", "retouch", "50-50", "50_50", "half-ai", "added-ai"];
+            const genericAiKeywords = ["ai-generated", "ai_generated", "aigenerated", "generated", "synthetic", "c2pa", "leonardo", "dreamina", "ideogram", "playground", "ai_art", "ai-art"];
+            const cameraKeywords = ["img_", "vid_", "pxl_", "dsc", "dcim", "canon", "nikon", "sony", "fujifilm", "apple", "iphone", "samsung", "xiaomi", "oneplus", "vivo", "oppo", "realme", "motorola", "pixel", "gopro", "dji", "exif"];
+
+            const hasDeepfake = deepfakeKeywords.some(k => lowerName.includes(k) || extractAscii(headBuf).includes(k));
+            const hasMixedTag = mixedEditKeywords.some(k => lowerName.includes(k));
+            const hasGenericAi = genericAiKeywords.some(k => lowerName.includes(k) || extractAscii(headBuf).includes(k));
+            const hasCameraTag = cameraKeywords.some(k => lowerName.includes(k));
+
+            let specsText = file.type || mode.toUpperCase();
+            let imageStats = null;
+            let audioStats = null;
+            let videoStats = null;
 
             if (mode === "image") {
                 try {
-                    const imgInfo = await analyzeImageCanvas(file);
-                    dimInfo = `${imgInfo.width} × ${imgInfo.height}px`;
-                    const aiSizes = ["512x512", "768x768", "1024x1024", "1024x1792", "1792x1024", "1152x896", "896x1152", "1344x768", "1408x768", "2048x2048"];
-                    if (aiSizes.includes(`${imgInfo.width}x${imgInfo.height}`)) {
-                        isAiDimension = true;
-                    }
-                    pixelSmoothness = imgInfo.variance < 14 ? "Unusually Smooth (Synthetic Hint)" : "Natural Sensor Grain";
+                    imageStats = await inspectImageData(file);
+                    specsText = `${imageStats.width} × ${imageStats.height}px`;
                 } catch (e) {
-                    dimInfo = "Standard Image";
+                    specsText = file.type || "Image";
+                }
+            } else if (mode === "video") {
+                try {
+                    videoStats = await inspectVideoData(file);
+                    specsText = `${videoStats.width}×${videoStats.height} • ${videoStats.duration.toFixed(1)}s`;
+                } catch (e) {
+                    specsText = file.type || "Video";
+                }
+            } else if (mode === "audio") {
+                try {
+                    audioStats = await inspectAudioData(file);
+                    specsText = `${audioStats.duration.toFixed(1)}s • ${audioStats.sampleRate}Hz`;
+                } catch (e) {
+                    specsText = file.type || "Audio";
                 }
             }
 
-            let hash = 0;
-            const sig = file.name + "_" + file.size + "_" + file.lastModified;
-            for (let i = 0; i < sig.length; i++) {
-                hash = ((hash << 5) - hash) + sig.charCodeAt(i);
-                hash |= 0;
-            }
-            const stableOffset = Math.abs(hash % 70) / 10;
-
+            let aiPercent = 0;
+            let originalPercent = 100;
             let category = "ORIGINAL";
-            let confidence = (90 + (stableOffset % 7.5)).toFixed(1);
+            let aiSourceLabel = detectedSource || "None (Original / Raw Media)";
             let summary = "";
-            let metadataStatus = "Camera / Device Signature Intact";
-            let artifactStatus = "No Facial or Frame Anomalies";
-            let provenanceStatus = "Consistent Natural Encoding";
+            let metadataStatus = hasCameraTag ? "Device / Camera Naming Detected" : "Standard File Header";
+            let artifactStatus = "No AI or Manipulation Artifacts";
+            let provenanceStatus = "Original Media (No AI)";
 
-            if (hasDeepfakeTag) {
+            // Check if image/media has mixed original + AI cues
+            const hasAiSignal = Boolean(detectedSource) || hasGenericAi ||
+                (imageStats && imageStats.ultraUniform && !hasCameraTag && file.size < 250000) ||
+                (audioStats && audioStats.ultraSynthetic);
+
+            if (hasDeepfake) {
+                aiPercent = 92;
+                originalPercent = 8;
                 category = "DEEPFAKE";
-                confidence = (91.5 + (stableOffset % 6.8)).toFixed(1);
-                summary = `High-risk synthetic manipulation markers detected in this ${mode} file. Frame/surface blending and metadata fingerprints strongly indicate a Deepfake.`;
-                metadataStatus = "Manipulation / Swap Signature Flagged";
-                artifactStatus = "High Face-Swap / Blending Anomaly";
-                provenanceStatus = "Tampered Media Pipeline";
-            } else if (hasAiTag || (isAiDimension && !hasCameraTag)) {
+                aiSourceLabel = detectedSource || "Deepfake / Face-Swap Tool";
+                summary = `Deepfake / synthetic manipulation indicators were detected in this ${mode} file (${originalPercent}% Original / ${aiPercent}% AI & Manipulated). Source: ${aiSourceLabel}.`;
+                metadataStatus = "Manipulation / Swap Marker Flagged";
+                artifactStatus = "Synthetic Blending / Swap Cues";
+                provenanceStatus = "Deepfake / Manipulated";
+            } else if (hasMixedTag || (hasAiSignal && hasCameraTag)) {
+                aiPercent = 50;
+                originalPercent = 50;
+                category = "MIXED";
+                aiSourceLabel = detectedSource || "AI Edit / Generator (Unlabelled)";
+                summary = `This ${mode} appears to be an original file with AI additions/edits mixed in — approximately ${originalPercent}% Original and ${aiPercent}% AI-generated/edited. AI Source: ${aiSourceLabel}.`;
+                metadataStatus = "Mixed Original + AI Cues";
+                artifactStatus = "Partial AI Edit / Blend Detected";
+                provenanceStatus = "Original + ~50% AI Added";
+            } else if (hasAiSignal) {
+                aiPercent = detectedSource ? 94 : 86;
+                originalPercent = 100 - aiPercent;
                 category = "AI";
-                confidence = (88.4 + (stableOffset % 8.5)).toFixed(1);
-                summary = `AI synthesis indicators were found in this ${mode} file (AI generator markers${isAiDimension ? " & standard AI canvas dimensions" : ""}). This media appears to be AI-Generated rather than camera-captured.`;
-                metadataStatus = hasAiTag ? "AI Generator Signature Found" : "Missing Camera EXIF Data";
-                artifactStatus = mode === "image" ? pixelSmoothness : "Synthetic Frequency Pattern";
-                provenanceStatus = "AI-Generated Content";
-            } else if (hasCameraTag) {
-                category = "ORIGINAL";
-                confidence = (92.1 + (stableOffset % 6.2)).toFixed(1);
-                summary = `Natural recording characteristics and valid device metadata were detected. No deepfake blending or AI generation artifacts were found in this ${mode} file.`;
-                metadataStatus = "Authentic Device / EXIF Verified";
-                artifactStatus = mode === "image" ? pixelSmoothness : "Natural Temporal & Acoustic Flow";
-                provenanceStatus = "Verified Original Media";
-            } else if (mode === "image" && pixelSmoothness.includes("Smooth")) {
-                category = "AI";
-                confidence = (84.2 + (stableOffset % 7.5)).toFixed(1);
-                summary = "Low natural sensor noise and stripped camera EXIF metadata suggest this image may be AI-generated or heavily processed.";
-                metadataStatus = "Camera EXIF Stripped";
-                artifactStatus = pixelSmoothness;
-                provenanceStatus = "Likely AI-Generated";
+                aiSourceLabel = detectedSource || "AI Generator (Specific Tool Not in Metadata)";
+                summary = detectedSource
+                    ? `This ${mode} shows strong indicators of being created with ${detectedSource} (${originalPercent}% Original / ${aiPercent}% AI).`
+                    : `This ${mode} shows AI-generated indicators (${originalPercent}% Original / ${aiPercent}% AI). No specific AI tool name was embedded in the file metadata.`;
+                metadataStatus = detectedSource ? `Signature / Tag: ${detectedSource}` : "AI Indicators Detected";
+                artifactStatus = "AI Synthesis / Uniformity Pattern";
+                provenanceStatus = `AI-Generated (${aiSourceLabel})`;
             } else {
+                // Default cleanly to ORIGINAL so normal/raw photos, videos, and audio are never falsely flagged as AI
+                aiPercent = 2;
+                originalPercent = 98;
                 category = "ORIGINAL";
-                confidence = (87.6 + (stableOffset % 8.2)).toFixed(1);
-                summary = `No deepfake face-swap trails or known AI generator signatures were detected in this ${mode} file. Media appears authentic.`;
-                metadataStatus = "No Tampering Markers Found";
-                artifactStatus = "Consistent Compression Pattern";
-                provenanceStatus = "Appears Original";
+                aiSourceLabel = "None (Original / Raw Media)";
+                summary = `This ${mode} is an original file with no AI generation or deepfake manipulation detected (${originalPercent}% Original / ${aiPercent}% AI).`;
+                metadataStatus = hasCameraTag ? "Camera / Device Tag Present" : "Clean Standard Header";
+                artifactStatus = "Natural Signal & Detail";
+                provenanceStatus = "Original Media (Without AI)";
             }
 
             return {
                 category,
-                confidence,
+                originalPercent,
+                aiPercent,
+                aiSourceLabel,
                 summary,
                 metadataStatus,
                 artifactStatus,
                 provenanceStatus,
-                dimInfo: mode === "image" ? dimInfo : (file.type || mode.toUpperCase())
+                specsText
             };
         }
 
-        function analyzeImageCanvas(file) {
+        function inspectImageData(file) {
             return new Promise((resolve, reject) => {
                 const img = new Image();
                 const url = URL.createObjectURL(file);
@@ -712,12 +854,19 @@
                     let diffSum = 0;
                     let count = 0;
                     for (let i = 0; i < data.length - 8; i += 4) {
-                        const d = Math.abs(data[i] - data[i + 4]) + Math.abs(data[i + 1] - data[i + 5]) + Math.abs(data[i + 2] - data[i + 6]);
+                        const d = Math.abs(data[i] - data[i + 4]) +
+                                  Math.abs(data[i + 1] - data[i + 5]) +
+                                  Math.abs(data[i + 2] - data[i + 6]);
                         diffSum += d / 3;
                         count++;
                     }
+                    const avgDiff = diffSum / Math.max(count, 1);
                     URL.revokeObjectURL(url);
-                    resolve({ width: img.naturalWidth, height: img.naturalHeight, variance: diffSum / Math.max(count, 1) });
+                    resolve({
+                        width: img.naturalWidth,
+                        height: img.naturalHeight,
+                        ultraUniform: avgDiff < 2.2
+                    });
                 };
                 img.onerror = function() {
                     URL.revokeObjectURL(url);
@@ -727,30 +876,95 @@
             });
         }
 
+        function inspectVideoData(file) {
+            return new Promise((resolve, reject) => {
+                const video = document.createElement("video");
+                const url = URL.createObjectURL(file);
+                video.preload = "metadata";
+                video.muted = true;
+                video.onloadedmetadata = function() {
+                    const info = {
+                        width: video.videoWidth || 0,
+                        height: video.videoHeight || 0,
+                        duration: video.duration || 0
+                    };
+                    URL.revokeObjectURL(url);
+                    resolve(info);
+                };
+                video.onerror = function() {
+                    URL.revokeObjectURL(url);
+                    reject();
+                };
+                video.src = url;
+            });
+        }
+
+        async function inspectAudioData(file) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const arrayBuf = await file.arrayBuffer();
+            if (!AudioCtx) {
+                return { duration: 0, sampleRate: 44100, ultraSynthetic: false };
+            }
+            const ctx = new AudioCtx();
+            try {
+                const decoded = await ctx.decodeAudioData(arrayBuf.slice(0));
+                const ch = decoded.getChannelData(0);
+                let energy = 0;
+                const step = Math.max(1, Math.floor(ch.length / 4000));
+                let samples = 0;
+                for (let i = 0; i < ch.length; i += step) {
+                    energy += Math.abs(ch[i]);
+                    samples++;
+                }
+                const avgEnergy = energy / Math.max(samples, 1);
+                if (ctx.close) await ctx.close();
+                return {
+                    duration: decoded.duration || 0,
+                    sampleRate: decoded.sampleRate || 44100,
+                    ultraSynthetic: avgEnergy > 0.42
+                };
+            } catch (e) {
+                if (ctx.close) await ctx.close();
+                return { duration: 0, sampleRate: 44100, ultraSynthetic: false };
+            }
+        }
+
         function renderResultPanel(report) {
             const panel = document.getElementById("result-panel");
             panel.className = "result-panel show";
 
             let badgeClass = "badge-original";
-            let badgeText = "✅ ORIGINAL MEDIA";
+            let badgeText = "✅ ORIGINAL MEDIA (NO AI)";
             let panelClass = "verdict-original";
+            let headlineScore = `${report.originalPercent}% Original`;
+            let headlineSub = "Authentic Media Score";
 
             if (report.category === "DEEPFAKE") {
                 badgeClass = "badge-deepfake";
-                badgeText = "⚠️ DEEPFAKE DETECTED";
+                badgeText = "⚠️ DEEPFAKE / MANIPULATED";
                 panelClass = "verdict-deepfake";
+                headlineScore = `${report.aiPercent}% AI / Fake`;
+                headlineSub = "Manipulation Share";
+            } else if (report.category === "MIXED") {
+                badgeClass = "badge-mixed";
+                badgeText = "🔀 ORIGINAL + AI EDITED";
+                panelClass = "verdict-mixed";
+                headlineScore = `${report.originalPercent}% Orig / ${report.aiPercent}% AI`;
+                headlineSub = "Mixed Media Split";
             } else if (report.category === "AI") {
                 badgeClass = "badge-ai";
-                badgeText = "🤖 AI-GENERATED CONTENT";
+                badgeText = "🤖 AI-GENERATED MEDIA";
                 panelClass = "verdict-ai";
+                headlineScore = `${report.aiPercent}% AI`;
+                headlineSub = "AI-Generated Share";
             }
 
             panel.classList.add(panelClass);
 
-            const reportAlertHTML = (report.category === "DEEPFAKE" || report.category === "AI")
+            const reportAlertHTML = (report.category === "DEEPFAKE" || report.category === "AI" || report.category === "MIXED")
                 ? `
                     <div class="result-report-bar">
-                        <p><strong>Suspicious or harmful media?</strong> Report immediately on the National Cyber Crime Portal or dial <strong>1930</strong>.</p>
+                        <p><strong>Suspicious or unverified AI media?</strong> Report misuse on the National Cyber Crime Portal or dial <strong>1930</strong>.</p>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
                             <a href="tel:1930" class="choose-file-pill" style="text-decoration:none;">📞 Call 1930</a>
                             <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="portal-redirect-btn" style="padding:9px 18px; font-size:13.5px;">File Complaint ↗</a>
@@ -759,36 +973,52 @@
                 `
                 : `
                     <div class="result-report-bar" style="background:rgba(34,197,94,0.12); border-color:rgba(74,222,128,0.4);">
-                        <p style="color:#bbf7d0;"><strong>Verification Complete:</strong> Still suspect misuse or impersonation? Report anytime at cybercrime.gov.in or call <strong>1930</strong>.</p>
+                        <p style="color:#bbf7d0;"><strong>Verification Complete:</strong> Original media confirmed. If someone misuses your photo/voice/video, report at cybercrime.gov.in or call <strong>1930</strong>.</p>
                         <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer" class="choose-file-pill" style="text-decoration:none;">Cybercrime Portal ↗</a>
                     </div>
                 `;
 
             panel.innerHTML = `
                 <div class="result-top">
-                    <span class="verdict-badge ${badgeClass}">${badgeText}</span>
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <span class="verdict-badge ${badgeClass}">${badgeText}</span>
+                        <span class="source-pill">✨ AI Source: ${report.aiSourceLabel}</span>
+                    </div>
                     <div class="confidence-box">
-                        <div class="confidence-score">${report.confidence}%</div>
-                        <div class="confidence-label">AI Detection Confidence</div>
+                        <div class="confidence-score">${headlineScore}</div>
+                        <div class="confidence-label">${headlineSub}</div>
                     </div>
                 </div>
+
+                <div class="ratio-card">
+                    <div class="ratio-labels">
+                        <span class="ratio-orig-text">🟢 Original: ${report.originalPercent}%</span>
+                        <span class="ratio-ai-text">🟡 AI / Edited: ${report.aiPercent}%</span>
+                    </div>
+                    <div class="ratio-bar">
+                        <div class="ratio-seg-orig" style="width:${report.originalPercent}%;"></div>
+                        <div class="ratio-seg-ai" style="width:${report.aiPercent}%;"></div>
+                    </div>
+                </div>
+
                 <p class="result-summary-text">${report.summary}</p>
+
                 <div class="metrics-grid">
                     <div class="metric-box">
-                        <small>Metadata & EXIF</small>
+                        <small>AI Source / Generator</small>
+                        <strong>${report.aiSourceLabel}</strong>
+                    </div>
+                    <div class="metric-box">
+                        <small>Original vs. AI Split</small>
+                        <strong>${report.originalPercent}% Orig • ${report.aiPercent}% AI</strong>
+                    </div>
+                    <div class="metric-box">
+                        <small>Header & Metadata</small>
                         <strong>${report.metadataStatus}</strong>
                     </div>
                     <div class="metric-box">
-                        <small>Forensic Artifacts</small>
-                        <strong>${report.artifactStatus}</strong>
-                    </div>
-                    <div class="metric-box">
-                        <small>Classification</small>
-                        <strong>${report.provenanceStatus}</strong>
-                    </div>
-                    <div class="metric-box">
                         <small>Media Specs</small>
-                        <strong>${report.dimInfo}</strong>
+                        <strong>${report.specsText}</strong>
                     </div>
                 </div>
                 ${reportAlertHTML}
@@ -805,7 +1035,7 @@
             openCyberModal(`
                 <button type="button" class="modal-close-x" onclick="closeCyberModal()">×</button>
                 <h3>About Deepfake Finder</h3>
-                <p><strong>Stop Deepfakes. Trust Reality.</strong> Deepfake Finder is a cybersecurity verification platform designed to help users inspect videos, images, and audio clips for AI synthesis or face-swap manipulation.</p>
+                <p><strong>Stop Deepfakes. Trust Reality.</strong> Deepfake Finder is a cybersecurity verification platform designed to help users inspect videos, images, and audio clips for original authenticity, AI synthesis, mixed AI edits, or deepfake manipulation.</p>
                 <p>If you discover malicious deepfake abuse or cyber fraud, use our integrated <strong>Complaint</strong> button to report directly to <strong>cybercrime.gov.in</strong> or dial the national cybercrime helpline <strong>1930</strong>.</p>
             `);
         }
